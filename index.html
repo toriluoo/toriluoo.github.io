@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Victoria Luo: videos, results and brands.">
+<title>Victoria Luo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* VOICE everyday: a creator's saved library, calm and small
+   IDEA a notes-app library open on a Mac desktop, each saved card is one piece of work
+   PICTURE the app window itself: sidebar filters by what each channel proves, board of real frames and results
+   COLOUR soft dusk wallpaper, warm white window, white cards, near-black ink, one blue for links
+   TYPE Newsreader for headings inside cards, Inter for the interface
+   LAYOUT laptop: menu bar, window with sidebar and a four-column board; phone: window only, sidebar becomes a row of filters */
+:root{color-scheme:light;--ink:#1d1d1f;--sub:#7a7a80;--line:rgba(0,0,0,.07);--win:#f6f5f2;--card:#fff;--blue:#0a66d8;--side:#efeeea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:13.5px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;
+  background:linear-gradient(180deg,#b9a6c9 0%,#d9b8b8 32%,#efc9a8 52%,#7d5f63 72%,#3b2c35 100%)}
+body::before{content:"";position:fixed;inset:auto 0 0 0;height:46%;background:
+  radial-gradient(120% 70% at 18% 100%,#5c4148 0 55%,transparent 56%),radial-gradient(90% 60% at 80% 100%,#4a333b 0 55%,transparent 56%),radial-gradient(140% 50% at 50% 110%,#2f2229 0 60%,transparent 61%);pointer-events:none}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.menubar{position:relative;z-index:2;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.42);backdrop-filter:blur(20px);font-size:13px}
+.menubar .l{display:flex;gap:18px}.menubar .l b{font-weight:700}
+.desk{position:relative;z-index:1;height:calc(100% - 28px);padding:18px max(2.5vw,16px) 22px;display:flex}
+.win{flex:1;display:grid;grid-template-columns:232px minmax(0,1fr);background:var(--win);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(30,15,25,.45),0 0 0 .5px rgba(0,0,0,.25);max-width:1500px;margin:0 auto}
+.side{background:var(--side);border-right:1px solid var(--line);padding:14px 12px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.lights{display:flex;gap:8px;padding:2px 4px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.me{padding:4px 6px 0}
+.me b{display:block;font-size:15px;font-weight:600}
+.me span{color:var(--sub);font-size:12.5px}
+.cta{display:flex;align-items:center;gap:8px;background:#1d1d1f;color:#fff;border-radius:8px;padding:8px 10px;font-weight:500}
+.cta:hover{text-decoration:none;opacity:.9}
+.nav h4{margin:0 0 4px;padding:0 6px;font-size:11.5px;font-weight:600;color:var(--sub)}
+.nav button,.nav a{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:6px 8px;border-radius:7px;cursor:pointer}
+.nav button:hover,.nav a:hover{background:rgba(0,0,0,.05);text-decoration:none}
+.nav button[aria-pressed=true]{background:rgba(0,0,0,.08);font-weight:500}
+.nav .cnt{margin-left:auto;color:var(--sub);font-size:12px}
+.main{display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.circ{width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.05);display:grid;place-items:center;color:#555;font-size:13px}
+.tab{display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:5px 12px;box-shadow:0 0 0 1px var(--line);font-weight:500}
+.tab small{color:var(--sub)}
+.bar .sp{flex:1}
+.board{flex:1;overflow:auto;padding:16px}
+.cols{columns:4 230px;column-gap:14px}
+.c{break-inside:avoid;background:var(--card);border-radius:14px;padding:7px;margin:0 0 14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px var(--line);display:block;color:inherit}
+.c[hidden]{display:none!important}
+a.c{transition:transform .25s ease,box-shadow .25s}
+a.c:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.im{position:relative;border-radius:10px;overflow:hidden;background:#ddd}
+.im img{display:block;width:100%;height:auto}
+.play{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.32);backdrop-filter:blur(6px);display:grid;place-items:center}
+.play::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.meta{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:9px 6px 3px}
+.src{display:flex;flex-direction:column;gap:3px;min-width:0}
+.src .p{display:flex;align-items:center;gap:7px;font-weight:500;white-space:nowrap}
+.tag{color:var(--sub);font-size:12px}
+.num{text-align:right;white-space:nowrap;line-height:1.05}
+.num b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.num span{color:var(--sub);font-size:11.5px}
+.ic{flex:none;width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font:700 9px/1 Inter,sans-serif;color:#fff}
+.t{padding:11px 11px 9px}
+.k{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:12px;margin-bottom:8px}
+.t h3{font:500 19px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
+.t p{margin:0 0 8px;color:var(--sub)}
+.t p.ink{color:var(--ink)}
+.q{font:400 17px/1.35 Newsreader,Georgia,serif;margin:0 0 10px;color:var(--ink)}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.foot .tag{align-self:center}
+.big b{display:block;font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.big span{color:var(--sub);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.stats b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.stats span{color:var(--sub);font-size:12px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-weight:500;border:1px solid var(--line);background:#f6f5f3;border-radius:8px;padding:5px 9px;cursor:pointer;color:var(--ink)}
+.chips button:hover{background:#efeeea}
+.chips button[aria-pressed=true]{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.bd{margin-top:10px;background:#f6f5f3;border-radius:10px;padding:10px 12px}
+.bd b{font-size:14px}
+.bd .role{color:var(--ink);margin:2px 0 8px}
+.go{display:inline-block;background:#1d1d1f;color:#fff;border-radius:7px;padding:6px 11px;font-weight:500;font-size:12.5px}
+.go:hover{text-decoration:none;opacity:.88}
+@media(max-width:760px){
+  body{overflow:auto;background:var(--win)}body::before,.menubar{display:none}
+  .desk{height:auto;padding:0}.win{display:block;border-radius:0;box-shadow:none}
+  .side{flex-direction:column;padding:16px max(16px,env(safe-area-inset-left,0px)) 6px;gap:10px;border-right:0;overflow:visible}
+  .lights,.nav.links,.bar{display:none}
+  .nav.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.nav.filters h4{display:none}
+  .nav.filters button{flex:none;width:auto;white-space:nowrap;background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .nav.filters .cnt{display:none}
+  .board{overflow:visible;padding:10px max(16px,env(safe-area-inset-left,0px)) 24px}.cols{columns:1}
+}
+@media(prefers-reduced-motion:reduce){a.c{transition:none}a.c:hover{transform:none}}
+</style>
+</head><body>
+
+<div class="menubar"><div class="l"><b>Portfolio</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div><span>Victoria Luo</span></div>
+<div class="desk"><div class="win">
+  <aside class="side">
+    <div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div class="me"><b>Victoria Luo</b></div>
+    <nav class="nav filters" id="filters" aria-label="Filter work"><h4>Library</h4></nav>
+    <nav class="nav links" aria-label="Profiles"><h4>Profiles</h4>
+      <a href="https://www.instagram.com/toriluoo/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://x.com/toriluoo" target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/in/victorialuo3/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.xiaohongshu.com/user/profile/5f152f43000000000101c46a" target="_blank" rel="noopener">Rednote</a>
+    </nav>
+  </aside>
+  <section class="main">
+    <div class="bar"><span class="circ">‹</span><span class="circ">›</span><span class="tab" id="tabname">All work <small>×</small></span><span class="sp"></span><span class="circ">⌕</span></div>
+    <main class="board" id="scroller"><div class="cols" id="board"></div></main>
+  </section>
+</div></div>
+
+<script>
+{
+const ICON={ig:['IG','#d6336c'],x:['X','#111'],in:['in','#0a66c2'],rn:['RN','#ff2442'],pg:['PG','#6a52c9']};
+const ic=k=>`<span class="ic" style="background:${ICON[k][1]}">${ICON[k][0]}</span>`;
+const F=[['all','All work'],['story','Storytelling'],['founder','Founder-led growth'],['written','Written format wins'],['lang','Language learning niche'],['product','Product growth'],['brands','Brands']];
+const LBL=Object.fromEntries(F);
+const media=o=>`<a class="c" data-f="${o.f}" href="${o.url}" target="_blank" rel="noopener"><div class="im"><img src="${o.img}" alt="${o.alt}" loading="lazy">${o.play?'<span class="play"></span>':''}</div>
+  <div class="meta"><div class="src"><span class="p">${ic(o.k)}${o.src}</span><span class="tag">${LBL[o.f]}</span></div><div class="num"><b>${o.n}</b><span>${o.u}</span></div></div></a>`;
+const XP=[['2059735945436442862','"another ABG", who I actually am','1M','reach'],['2070218466666156051','Introducing Claude for UGC','149K','views'],['2074210633470595432','If you ever wanted to be a creator','59K','views'],['2066974473799266660','Paying people to talk on camera','30K','views'],['2084720635511460063','"wtf is ugc", the series','20K','views'],['2095919828616049150','How to make UGC go viral','16K','views']];
+const BR=[
+ ['Descript','Second influencer marketing hire','Ran creator campaigns with creators like iJustine.','https://www.descript.com'],
+ ['Toast','Branding consultant','','https://pos.toasttab.com'],
+ ['Squarespace','Agency client','Came in through my own videos.','https://www.squarespace.com'],
+ ['Green SM','Agency client','Came in through my own videos.','https://www.greensm.com'],
+ ['Liquid Trade','Agency client','','https://apps.apple.com/app/id6744045653'],
+ ['Cofounder','Agency client','',''],
+ ['Pally','Agency client','',''],
+ ['Pose Genius','Agency client','Its only UGC channel, 0 to 45K downloads.','https://apps.apple.com/app/id6755207657']];
+
+const cards=[
+`<div class="c" data-f="about"><div class="t"><h3>Hi, I'm Vic.</h3>
+  <p class="ink">I write, film and edit short videos for brands, products and myself.</p>
+  <p>Moved to the US at 12 and learned English, then grew a following teaching it.</p></div></div>`,
+media({f:'story',url:'https://www.instagram.com/reel/DfsiBfHyJOT/',img:'img/instagram.jpg',alt:'Instagram reel cover: is it just me',k:'ig',src:'Instagram',n:'1.5M',u:'views'}),
+`<div class="c" data-f="about"><div class="t"><div class="k">At a glance</div>
+  <div class="stats"><div><b>10M+</b><span>views</span></div><div><b>100K+</b><span>followers</span></div><div><b>1.5M</b><span>on one reel</span></div><div><b>45K</b><span>app downloads driven</span></div></div></div></div>`,
+media({f:'founder',url:'https://x.com/toriluoo/status/2059735945436442862',img:'img/x.jpg',alt:'X video: who I actually am',k:'x',src:'X',n:'1M',u:'reach',play:1}),
+`<a class="c" data-f="written" href="https://www.linkedin.com/in/victorialuo3/recent-activity/all/" target="_blank" rel="noopener"><div class="t"><div class="k">${ic('in')}LinkedIn</div>
+  <p class="q">This was the last comment I expected after 80,000 people saw my LinkedIn post.</p>
+  <div class="foot"><span class="tag">Written format wins</span><span class="num"><b>240K</b><span>impressions, top post</span></span></div></div></a>`,
+media({f:'lang',url:'https://www.xiaohongshu.com/user/profile/5f152f43000000000101c46a',img:'img/rednote.jpg',alt:'Rednote note cover about learning English from TV series',k:'rn',src:'Rednote',n:'77K',u:'likes',play:1}),
+`<div class="c" data-f="product"><div class="t"><div class="k">${ic('pg')}Pose Genius</div>
+  <h3>Growing an app</h3><p>I was its only UGC channel and grew it from zero.</p>
+  <div class="foot"><span class="tag">Product growth</span><span class="num"><b>45K</b><span>downloads</span></span></div></div></div>`,
+`<div class="c" data-f="founder"><div class="t"><div class="k">${ic('x')}X posts, 2026</div>
+  <ul class="list">${XP.map(p=>`<li><a href="https://x.com/toriluoo/status/${p[0]}" target="_blank" rel="noopener">${p[1]}</a><b>${p[2]}</b></li>`).join('')}</ul></div></div>`,
+media({f:'written',url:'https://www.linkedin.com/in/victorialuo3/recent-activity/all/',img:'img/linkedin.jpg',alt:'LinkedIn photo of Victoria and her co-founders in San Francisco',k:'in',src:'LinkedIn',n:'500K',u:'impressions'}),
+`<div class="c" data-f="brands"><div class="t"><div class="k">Brands · click one</div>
+  <div class="chips" id="chips">${BR.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${b[0]}</button>`).join('')}</div>
+  <div class="bd" id="bd" hidden></div></div></div>`,
+`<div class="c" data-f="lang"><div class="t"><div class="k">${ic('rn')}Rednote</div>
+  <p class="ink" style="margin-bottom:12px">Language-learning videos that retell stories.</p>
+  <div class="foot"><span class="tag">Language learning niche</span><span class="num"><b>74K</b><span>followers</span></span></div></div></div>`,
+`<div class="c" data-f="about"><div class="t"><h3>About</h3>
+  <p class="ink">Second influencer marketing hire at Descript, running campaigns with creators like iJustine. Branding consultant at Toast.</p>
+  <p>Then I started my own growth agency for consumer apps and co-founded NewWave, a creator marketplace.</p></div></div>`
+];
+const board=document.getElementById('board'); board.innerHTML=cards.join('');
+const all=[...board.querySelectorAll('.c')];
+const fl=document.getElementById('filters');
+F.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');
+  const n=k==='all'?all.length:all.filter(c=>c.dataset.f===k).length;b.innerHTML=`${l}<span class="cnt">${n}</span>`;fl.appendChild(b)});
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  all.forEach(c=>c.hidden=!(k==='all'||c.dataset.f===k));
+  document.getElementById('tabname').firstChild.textContent=LBL[k]+' ';document.getElementById('scroller').scrollTop=0});
+const chips=document.getElementById('chips'),bd=document.getElementById('bd');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';
+  chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  if(on){bd.hidden=true;return}
+  b.setAttribute('aria-pressed','true');const r=BR[+b.dataset.i];
+  bd.innerHTML=`<b>${r[0]}</b><p class="role">${r[1]}</p>${r[2]?`<p>${r[2]}</p>`:''}${r[3]?`<a class="go" href="${r[3]}" target="_blank" rel="noopener">Visit website ↗</a>`:''}`;bd.hidden=false});
+}
+</script>
+
+</body></html>
