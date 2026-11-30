@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .it .gl{width:15px;height:15px;flex:none;display:grid;place-items:center;color:#7a7a80;font-size:12px}
 .it .r{margin-left:auto;color:var(--sub);font-size:11.5px;font-variant-numeric:tabular-nums}
 .it .tx{overflow:hidden;text-overflow:ellipsis}
-.it.now{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.04);margin-top:-4px}
+.it.now{background:#e3f3e9;color:#145c37;font-weight:500;margin-top:-4px}.it.now .r{color:#2c7a4e}.it.now img{border-radius:50%;width:18px;height:18px}
 /* toolbar */
 .main{display:flex;flex-direction:column;min-height:0}
 .bar{display:flex;align-items:center;gap:8px;padding:11px 14px 10px}
@@ -84,6 +84,18 @@ a.c:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10p
 .art .cap{padding:8px 0 0}
 .art .go{display:inline-block;font-size:12px;font-weight:500;color:#1c1c1e;border-bottom:1px solid #c9c9cc;margin-bottom:6px}
 .chip{display:inline-block;font-size:11px;color:#6b6b70;background:#f2f1ef;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+
+.ex{padding:9px 8px 2px;font-size:12.5px;line-height:1.5;color:#2a2a2e;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rammy{background:linear-gradient(160deg,#2a9d61,#1b7a48);color:#fff;padding:16px 16px 14px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 6px 18px rgba(27,122,72,.25)}
+.rammy .hd{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.rammy .hd img{width:46px;height:46px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18);background:#fff}
+.rammy .hd small{display:block;font-size:11px;opacity:.85}
+.rammy .hd b{font:500 20px/1.1 Newsreader,"New York",Georgia,serif}
+.rammy p{margin:0 0 12px;font-size:12.5px;line-height:1.5;opacity:.95}
+.rammy .btn{display:inline-block;background:#fff;color:#145c37;font-weight:600;font-size:12px;border-radius:999px;padding:6px 12px}
+.brand .bx{aspect-ratio:16/10;border-radius:11px;background:#f3f2f0;display:grid;place-items:center;font:600 21px/1.1 Inter,sans-serif;letter-spacing:-.02em;color:#1c1c1e;text-align:center;padding:10px}
+.brand .role{padding:8px 6px 0;font-size:12px;color:#4a4a4f}
+.brand .cap .go2{color:var(--ink);font-weight:500}
 @media(max-width:1100px){.win{grid-template-columns:220px minmax(0,1fr)}}
 @media(max-width:760px){
   body{overflow:auto;background:var(--board)}body::before,.mb{display:none}
@@ -103,9 +115,8 @@ a.c:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10p
   <aside class="side">
     <div class="sb-top"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><span class="tog"></span></div>
     <div class="who"><b>Victoria Luo</b><span class="big">10M+ views · 100K+ followers</span><small>Instagram · X · LinkedIn · Rednote</small></div>
-    <a class="it now" href="https://www.cantogoapp.com/rammy" target="_blank" rel="noopener"><span class="gl">✦</span><span class="tx">Now building: Rammy</span><span class="r">↗</span></a>
+    <a class="it now" href="https://www.cantogoapp.com/rammy" target="_blank" rel="noopener"><img src="img/rammy.png" alt=""><span class="tx">Now building: Rammy</span><span class="r">↗</span></a>
     <nav class="sec plain" id="lib" aria-label="Filter work"></nav>
-    <nav class="sec hidem" aria-label="Top posts"><h4>Top posts</h4><div id="top"></div></nav>
     <nav class="sec hidem" aria-label="Profiles"><h4>Profiles</h4><div id="prof"></div></nav>
   </aside>
   <section class="main">
@@ -123,46 +134,53 @@ const NAME={ig:'Instagram',x:'X',in:'LinkedIn',rn:'Rednote'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IG='https://www.instagram.com/reel/',XS='https://x.com/toriluoo/status/',LI='https://www.linkedin.com/posts/victorialuo3_';
 /* order = what the first screen shows: biggest results first, filled row by row */
+const RN1='https://www.xiaohongshu.com/user/profile/5f152f43000000000101c46a/62c65be3000000000a00313d?xsec_token=ABZpZZ37aL5reYF3GQRSYSdg_P_KBejCKHBc-TF0wkTt0=&xsec_source=pc_user';
+const RN2='https://www.xiaohongshu.com/user/profile/5f152f43000000000101c46a/63b87f93000000002203bab9?xsec_token=AB-FScY6k6huvsIMg8cECas0davZq5CC4bUBfkbpmfWGw=&xsec_source=pc_user';
+/* order = what the first screen shows: biggest results first, filled row by row */
 const W=[
  {k:'ig',t:'is it just me',n:'1.5M',u:'views',img:'img/instagram.jpg',w:800,h:599,url:IG+'DfsiBfHyJOT/'},
  {k:'x',t:'who I actually am',n:'1M',u:'reach',img:'img/x.jpg',w:800,h:450,url:XS+'2059735945436442862',play:1},
- {k:'in',type:'txt',t:'This was the last comment I expected after 80,000 people saw my LinkedIn post.',n:'239.8K',u:'impressions',url:LI+'this-was-the-last-comment-i-expected-after-share-7424715727212998656-wASG/'},
- {k:'in',t:'my mom made 3 bets',n:'165.6K',u:'impressions',img:'img/li/mom.jpg',w:886,h:666,url:LI+'my-mom-made-3-bets-she-lost-the-first-2-share-7437725518462070785-y-7w/'},
- {type:'art',f:'about',chip:'Now building',h:'Rammy',p:'An AI friend in iMessage that teaches you a language like a real person would.',url:'https://www.cantogoapp.com/rammy',go:'Try Rammy'},
- {k:'in',t:'we photoshopped ourselves into SF',n:'165.8K',u:'impressions',img:'img/linkedin.jpg',w:800,h:431,url:LI+'we-photoshopped-ourselves-into-sf-because-share-7421116788425400320-3bLv/'},
+ {k:'rn',t:'青春都市美剧合集',n:'931K',u:'views',img:'img/rn/931k.jpg',w:640,h:851,url:PROF.rn,play:1},
+ {type:'rammy',f:'about'},
+ {k:'rn',t:'5个宝藏英语博主',n:'903K',u:'views',img:'img/rn/903k.jpg',w:640,h:852,url:RN1,play:1},
+ {k:'in',t:'Top post',n:'239.8K',u:'impressions',img:'img/li/lastcomment.jpg',w:700,h:914,url:LI+'this-was-the-last-comment-i-expected-after-share-7424715727212998656-wASG/',ex:'This was the last comment I expected after 80,000 people saw my LinkedIn post.\n\nLast week, I posted a photo of me and my two co-founders getting into Founders, Inc. This was one of the comments.'},
+ {k:'rn',t:'4部宝藏英语纪录片',n:'200K',u:'views',img:'img/rn/200k.jpg',w:640,h:851,url:RN2,play:1},
+ {k:'in',t:'30 days to SF',n:'165.8K',u:'impressions',img:'img/li/photoshop.jpg',w:585,h:770,url:LI+'we-photoshopped-ourselves-into-sf-because-share-7421116788425400320-3bLv/',ex:'We photoshopped ourselves into SF because we couldn’t afford a $400 flight. 30 days later, I made it IRL with my cofounders.'},
+ {k:'in',t:'my mom made 3 bets',n:'165.6K',u:'impressions',img:'img/li/mom.jpg',w:886,h:666,url:LI+'my-mom-made-3-bets-she-lost-the-first-2-share-7437725518462070785-y-7w/',ex:'my mom made 3 bets.\nshe lost the first 2.\n\nin her 20s, she opened a salon. it didn’t last.\nin her 30s, she built a design studio. it worked. until health took it away.'},
  {k:'x',t:'Introducing Claude for UGC',n:'149.4K',u:'views',img:'img/x/2070218466666156051.jpg',w:508,h:284,url:XS+'2070218466666156051',play:1},
- {k:'rn',t:'青春都市美剧合集',n:'77K',u:'likes',img:'img/rednote.jpg',w:640,h:697,url:PROF.rn,play:1},
- {k:'ig',t:'we are looking for creators',n:'60.8K',u:'views',img:'img/ig/Dad1s6Bh2A0.jpg',w:301,h:538,url:IG+'Dad1s6Bh2A0/',play:1},
+ {k:'in',t:'why you should skip class',n:'82.2K',u:'impressions',img:'img/li/skipclass.jpg',w:900,h:467,url:LI+'tech-startup-share-7387138826336571392-R3Q2/',ex:'I got a 67% on my exam because I skipped class instead of studying, and I’d still do it again. Here’s why you should too.'},
  {k:'x',t:'if you ever wanted to be a creator',n:'59.5K',u:'views',img:'img/x/2074210633470595432.jpg',w:508,h:284,url:XS+'2074210633470595432',play:1},
- {type:'art',k:'rn',f:'rn',h:'Rednote',p:'Language-learning videos that retell stories, in Chinese and English.',n:'74K',u:'followers',url:PROF.rn,go:'Open profile'},
- {k:'ig',t:'if you talk on camera',n:'33.4K',u:'views',img:'img/ig/DZstIFhP7Me.jpg',w:301,h:538,url:IG+'DZstIFhP7Me/',play:1},
  {k:'x',t:'paying people to talk on camera',n:'29.6K',u:'views',img:'img/x/2066974473799266660.jpg',w:508,h:284,url:XS+'2066974473799266660',play:1},
  {k:'ig',t:'no internship for 2027?',n:'26.9K',u:'views',img:'img/ig/DexRWL4zdc6.jpg',w:301,h:538,url:IG+'DexRWL4zdc6/',play:1},
- {k:'x',t:'introducing "wtf is ugc"',n:'20.1K',u:'views',img:'img/x/2084720635511460063.jpg',w:508,h:284,url:XS+'2084720635511460063',play:1},
  {k:'ig',t:'ur parents never got to feel "lost"',n:'25.7K',u:'views',img:'img/ig/DfqJpmwBti1.jpg',w:301,h:538,url:IG+'DfqJpmwBti1/',play:1},
- {k:'x',t:'how to make UGC go viral',n:'16.4K',u:'views',img:'img/x/2095919828616049150.jpg',w:508,h:284,url:XS+'2095919828616049150',play:1},
+ {k:'in',t:'starting over',n:'24.2K',u:'impressions',img:'img/li/china.jpg',w:578,h:770,url:LI+'startup-share-7340223325144600576-TZsO/',ex:'Earlier this year, I got the call no one wants: my mom was severely ill.\n\nI dropped everything, flew back to China, and have been by her side ever since.'},
  {k:'ig',t:'should you skip class for tech events?',n:'22.1K',u:'views',img:'img/ig/DeINNx6Tb_N.jpg',w:301,h:538,url:IG+'DeINNx6Tb_N/',play:1},
+ {k:'x',t:'introducing "wtf is ugc"',n:'20.1K',u:'views',img:'img/x/2084720635511460063.jpg',w:508,h:284,url:XS+'2084720635511460063',play:1},
+ {k:'x',t:'how to make UGC go viral',n:'16.4K',u:'views',img:'img/x/2095919828616049150.jpg',w:508,h:284,url:XS+'2095919828616049150',play:1},
  {k:'x',type:'txt',t:'Today, we killed the worst part of UGC campaigns: paying creators.',n:'10K',u:'views',url:XS+'2079277390040097250'},
  {k:'x',t:'pov: you run ugc for your startup',n:'6.6K',u:'views',img:'img/x/2103251690887766167.jpg',w:508,h:284,url:XS+'2103251690887766167',play:1},
+ {type:'art',k:'rn',f:'rn',h:'Rednote',p:'Language-learning videos that retell stories, in Chinese and English.',n:'74K',u:'followers',url:PROF.rn,go:'Open profile'},
  {type:'art',f:'about',h:'About',p:'Second influencer marketing hire at Descript, running campaigns with creators like iJustine, and a branding consultant at Toast. Then my own growth agency for consumer apps, and co-founder of NewWave, a creator marketplace.'}
 ];
 const BR=[
- ['Descript','Second influencer marketing hire','Ran creator campaigns with creators like iJustine.','https://www.descript.com'],
- ['Toast','Branding consultant','','https://pos.toasttab.com'],
- ['Squarespace','Agency client','Came in through my own videos.','https://www.squarespace.com'],
- ['Green SM','Agency client','Came in through my own videos.','https://www.greensm.com'],
- ['Liquid Trade','Agency client','','https://apps.apple.com/app/id6744045653'],
- ['Pose Genius','Agency client','I was its only UGC channel: 0 to 45K downloads.','https://apps.apple.com/app/id6755207657'],
- ['Cofounder','Agency client','',''],
- ['Pally','Agency client','','']];
-BR.forEach(b=>W.push({type:'art',f:'brands',h:b[0],chip:b[1],p:b[2],url:b[3],go:b[3]?'Visit website':''}));
+ ['Descript','Second influencer marketing hire','https://www.descript.com'],
+ ['Toast','Branding consultant','https://pos.toasttab.com'],
+ ['Squarespace','Agency client','https://www.squarespace.com'],
+ ['Green SM','Agency client','https://www.greensm.com'],
+ ['Liquid Trade','Agency client','https://apps.apple.com/app/id6744045653'],
+ ['Pose Genius','Agency client · 45K downloads','https://apps.apple.com/app/id6755207657'],
+ ['Cofounder','Agency client',''],
+ ['Pally','Agency client','']];
+BR.forEach(b=>W.push({type:'brand',f:'brands',h:b[0],role:b[1],url:b[2]}));
 
 const cap=o=>`<div class="cap">${o.k?`<img src="${LOGO[o.k]}" alt="${NAME[o.k]}">`:''}<span class="tt">${esc(o.t||NAME[o.k]||'')}</span>${o.n?`<span class="n"><b>${o.n}</b>${o.u}</span>`:''}</div>`;
 function card(o){
   const tag=o.url?'a':'div', href=o.url?` href="${esc(o.url)}" target="_blank" rel="noopener"`:'';
+  if(o.type==='rammy') return `<a class="c rammy" href="https://www.cantogoapp.com/rammy" target="_blank" rel="noopener"><div class="hd"><img src="img/rammy.png" alt="Rammy"><span><small>Now building</small><b>Rammy</b></span></div><p>An AI friend in iMessage that teaches you a language like a real person would.</p><span class="btn">Try Rammy ↗</span></a>`;
+  if(o.type==='brand') return `<${tag} class="c brand"${href}><div class="bx">${esc(o.h)}</div><div class="cap"><span class="tt">${esc(o.role)}</span>${o.url?'<span class="n go2">Visit ↗</span>':''}</div></${tag}>`;
   if(o.type==='txt') return `<${tag} class="c txt"${href}><img class="lg" src="${LOGO[o.k]}" alt="${NAME[o.k]}"><p>${esc(o.t)} →</p>${cap({k:o.k,t:o.k==='in'?'Top post':'Product launch',n:o.n,u:o.u})}</${tag}>`;
   if(o.type==='art') return `<${tag} class="c art"${href}>${o.chip?`<span class="chip">${esc(o.chip)}</span>`:''}<h3>${esc(o.h)}</h3>${o.p?`<p>${esc(o.p)}</p>`:''}${o.go?`<span class="go">${esc(o.go)} ↗</span>`:''}${o.n?cap({k:o.k,t:NAME[o.k],n:o.n,u:o.u}):''}</${tag}>`;
-  return `<${tag} class="c"${href}><div class="im"><img src="${o.img}" width="${o.w}" height="${o.h}" alt="${esc(o.t)}" loading="lazy">${o.play?'<span class="play"></span>':''}</div>${cap(o)}</${tag}>`;
+  return `<${tag} class="c"${href}><div class="im"><img src="${o.img}" width="${o.w}" height="${o.h}" alt="${esc(o.t)}" loading="lazy">${o.play?'<span class="play"></span>':''}</div>${o.ex?`<div class="ex">${esc(o.ex)}</div>`:''}${cap(o)}</${tag}>`;
 }
 const els=W.map(o=>{const t=document.createElement('template');t.innerHTML=card(o).trim();const e=t.content.firstChild;e.dataset.f=o.f||o.k;return e});
 const colsEl=document.getElementById('cols'),scroller=document.getElementById('scroller');
@@ -171,18 +189,15 @@ function layout(){
   const wd=colsEl.clientWidth, n=wd>=1000?4:wd>=740?3:wd>=430?2:1;
   colsEl.innerHTML='';const cols=[];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='col';colsEl.appendChild(c);cols.push(c)}
   const vis=els.filter(e=>filter==='all'?e.dataset.f!=='brands':e.dataset.f===filter);
-  if(filter==='all') vis.push(...els.filter(e=>e.dataset.f==='brands'));
   vis.forEach(e=>{let s=cols[0];for(const c of cols)if(c.offsetHeight<s.offsetHeight-1)s=c;s.appendChild(e)});
 }
-const LIB=[['all','All work','▦'],['ig','Instagram'],['x','X'],['in','LinkedIn'],['brands','Brands','◫']];
+const LIB=[['all','All work','▦'],['ig','Instagram'],['x','X'],['in','LinkedIn'],['rn','Rednote'],['brands','Brands','◫']];
 const lib=document.getElementById('lib');
 LIB.forEach(([k,l,g])=>{const b=document.createElement('button');b.type='button';b.className='it';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all');
   b.innerHTML=(LOGO[k]?`<img src="${LOGO[k]}" alt="">`:`<span class="gl">${g}</span>`)+`<span class="tx">${l}</span>`;lib.appendChild(b)});
 lib.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.k;
   lib.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.getElementById('tabname').firstChild.textContent=b.textContent+' ';layout();scroller.scrollTop=0});
-const TOP=[W[0],W[1],W[2],W[3],W[6]];
-document.getElementById('top').innerHTML=TOP.map(o=>`<a class="it" href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${LOGO[o.k]}" alt=""><span class="tx">${esc(o.k==='in'&&o.type==='txt'?'the last comment I expected':o.t)}</span><span class="r">${o.n}</span></a>`).join('');
+  document.getElementById('tabname').firstChild.textContent=b.querySelector('.tx').textContent+' ';layout();scroller.scrollTop=0});
 document.getElementById('prof').innerHTML=['ig','x','in','rn'].map(k=>`<a class="it" href="${PROF[k]}" target="_blank" rel="noopener"><img src="${LOGO[k]}" alt=""><span class="tx">${NAME[k]}</span><span class="r">↗</span></a>`).join('');
 layout();
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(layout,80)}).observe(colsEl);
